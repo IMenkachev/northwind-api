@@ -7,7 +7,7 @@ public static class Endpoint
         app.MapGet("/api/customers", async (string? search, GetCustomersHandler handler, CancellationToken cancellationToken) =>
             Results.Ok(await handler.HandleAsync(search, cancellationToken)))
             .WithName("GetCustomers")
-            .WithSummary("Returns customers with the number of orders they have placed. The optional search query filters by company or contact name.")
+            .WithSummary("Returns customers with the number of orders they have placed. The optional search query filters by customer ID, company, or contact name.")
             .Produces<IReadOnlyList<CustomerOverviewResponse>>();
 
         return app;

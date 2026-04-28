@@ -16,7 +16,8 @@ dotnet restore
 dotnet run --project .\Northwind.Api
 ```
 
-Open Swagger at `https://localhost:5001/swagger` or the URL shown by `dotnet run`.
+Open the React customer lookup UI at the root URL shown by `dotnet run`.
+Swagger is available at `/swagger`.
 
 The API creates and seeds `Northwind.Api/Data/northwind.db` on startup when the database is empty.
 
@@ -25,8 +26,15 @@ The API creates and seeds `Northwind.Api/Data/northwind.db` on startup when the 
 ```http
 GET /api/customers
 GET /api/customers?search=alf
+GET /api/customers?search=ALFKI
 GET /api/customers/{customerId}
 ```
+
+## Front end
+
+The lightweight React UI is served from `Northwind.Api/wwwroot`. It has no database access and communicates with the back end exclusively through the HTTP endpoints above. The customer search field filters by customer ID, company name, or contact name.
+
+To keep the submission small and avoid adding a Node build pipeline for a simple internal tool, React is loaded from a CDN in `index.html`. In a production version, I would move this to a normal Vite/TypeScript build with pinned npm dependencies.
 
 ## Tests
 

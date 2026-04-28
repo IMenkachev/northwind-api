@@ -20,6 +20,18 @@ public sealed class GetCustomersHandlerTests
         Assert.Equal("Alfreds Futterkiste", customer.CompanyName);
         Assert.Equal(3, customer.OrderCount);
     }
+
+    [Fact]
+    public async Task HandleAsync_SearchesByCustomerId()
+    {
+        await using var fixture = await NorthwindTestDatabase.CreateAsync();
+        var handler = new GetCustomersHandler(fixture.Db);
+
+        var customers = await handler.HandleAsync("alfki");
+
+        var customer = Assert.Single(customers);
+        Assert.Equal("ALFKI", customer.Id);
+    }
 }
 
 public sealed class NorthwindTestDatabase : IAsyncDisposable

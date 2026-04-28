@@ -32,7 +32,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.MapGet("/", () => Results.Redirect("/swagger"));
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapGetCustomers();
 app.MapGetCustomerDetail();

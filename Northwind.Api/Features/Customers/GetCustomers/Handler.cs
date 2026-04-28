@@ -13,6 +13,7 @@ public sealed class GetCustomersHandler(NorthwindDbContext db)
         {
             var normalizedSearch = search.Trim().ToLower();
             query = query.Where(customer =>
+                customer.Id.ToLower().Contains(normalizedSearch) ||
                 customer.CompanyName.ToLower().Contains(normalizedSearch) ||
                 (customer.ContactName != null && customer.ContactName.ToLower().Contains(normalizedSearch)));
         }

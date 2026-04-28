@@ -16,7 +16,7 @@ public sealed class CustomerSearchParameterDescriptionFilter : IOperationFilter
         var searchParameter = operation.Parameters.FirstOrDefault(parameter => parameter.Name == "search");
         if (searchParameter is not null)
         {
-            searchParameter.Description = "Search by company or contact name.";
+            searchParameter.Description = "Search by customer ID, company, or contact name.";
         }
     }
 }
