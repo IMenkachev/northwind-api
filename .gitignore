@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.dotnet-home/
+*.user
+*.suo
+*.log
+Northwind.Api/Data/*.db
+Northwind.Api/Data/*.db-shm
+Northwind.Api/Data/*.db-wal
